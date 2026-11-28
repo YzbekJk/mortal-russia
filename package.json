@@ -1,0 +1,11 @@
+{
+  "name": "mortal-russia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mortal Russia — файтинг по мотивам российской истории",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

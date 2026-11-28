@@ -1,0 +1,7 @@
+{
+  "appId": "ru.mortalrussia.game",
+  "appName": "Mortal Russia",
+  "webDir": "www",
+  "backgroundColor": "#120a0a",
+  "android": { "allowMixedContent": false }
+}
