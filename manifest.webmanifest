@@ -1,1 +1,1 @@
-{"name":"Mortal Russia","short_name":"Mortal Russia","start_url":".","display":"fullscreen","orientation":"landscape","background_color":"#120a0a","theme_color":"#120a0a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"Mortal Russia","short_name":"Mortal Russia","start_url":".","display":"fullscreen","orientation":"any","background_color":"#120a0a","theme_color":"#120a0a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}

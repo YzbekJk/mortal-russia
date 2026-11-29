@@ -21,7 +21,7 @@ jobs:
       - name: Добавить Android
         run: |
           npx cap add android
-          sed -i '0,/<activity/s//<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<activity/s//<activity android:screenOrientation="fullSensor"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Сборка debug APK
         working-directory: android

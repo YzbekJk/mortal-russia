@@ -175,18 +175,8 @@ function drawFighter(c,f,time,opts){
   else if (!lieDown){ RC(c,pel.x-2,ny+1,5,2,col.c3); }
   if (col.c3 && !R.dress) { LN(c,nx-2,ny+1,pel.x+1,pel.y-4,1,col.c3); }
   // голова
-  const hx = nx + Math.sin(ta)*5 + 1, hy = ny - Math.cos(ta)*5 - 3; RC(c,nx-1,ny-2,3,3,col.skin);
-  DISC(c,hx,hy,5,col.skin);
-  if (!R.bald && R.hat !== 'helm' && R.hat !== 'shapka'){ RC(c,hx-5,hy-5,9,3,col.hair); RC(c,hx-6,hy-3,3,6,col.hair); }
-  if (R.beard) { RC(c,hx+1,hy+2,5,4,col.hair); } if (R.mustache) RC(c,hx+1,hy+1,6,1,col.hair);
-  if (R.dress && R.hat !== 'crown') RC(c,hx-6,hy-2,3,13,col.hair);
-  RC(c,hx+2,hy-1,2,2,'#111'); if (f.st === 'hit' || f.st === 'ko'){ RC(c,hx+2,hy,3,1,'#111'); }
-  const hat = R.hat;
-  if (hat === 'helm'){ RC(c,hx-5,hy-7,10,4,'#9aa0aa'); RC(c,hx-5,hy-4,10,2,'#6e7580'); RC(c,hx+4,hy-4,2,6,'#6e7580'); RC(c,hx-1,hy-10,2,3,'#9aa0aa'); }
-  if (hat === 'crown'){ RC(c,hx-4,hy-7,9,3,'#e8c040'); for (let i = 0; i < 3; i++) RC(c,hx-4+i*4,hy-9,2,2,'#e8c040'); RC(c,hx-1,hy-6,2,1,'#c0282c'); }
-  if (hat === 'shapka'){ RC(c,hx-5,hy-9,10,5,'#8a1f2a'); RC(c,hx-5,hy-5,10,2,'#e8c040'); RC(c,hx-1,hy-11,2,2,'#e8c040'); RC(c,hx-5,hy-5,10,1,'#6a4a2a'); }
-  if (hat === 'kokoshnik'){ RC(c,hx-4,hy-8,9,4,col.c3); RC(c,hx-3,hy-10,2,2,col.c3); RC(c,hx+1,hy-10,2,2,col.c3); RC(c,hx-2,hy-7,1,1,'#c0282c'); }
-  if (hat === 'tricorn'){ RC(c,hx-7,hy-6,15,3,'#222'); RC(c,hx-4,hy-9,9,3,'#222'); RC(c,hx-7,hy-6,15,1,'#e8c040'); }
+  const hx = nx + Math.sin(ta)*5 + 1, hy = ny - Math.cos(ta)*5 - 4; RC(c,nx-1,ny-2,3,3,mix(col.skin,'#000',.15));
+  drawHead(c,hx,hy,1.15,R,col,f.st);
   // передняя рука и оружие
   const h = arm(P.hx,P.hy,false);
   drawWeapon(c,h.x,h.y,P.wa,R.weapon,col);
@@ -196,6 +186,61 @@ function drawFighter(c,f,time,opts){
   if (f.buff > 0){ c.globalAlpha = .3; for (let i = 0; i < 6; i++) RC(c,f.x-10+((i*7+time*.8)%20),f.y-50+((time*1.3+i*9)%48)*0+ (i*8)%40,2,6,'#ff4a2a'); c.globalAlpha = 1; }
   if (f.counter > 0){ c.globalAlpha = .45 + Math.sin(time*.5)*.2; DISC(c,f.x,f.y-24,23,'#ffd23f'); c.globalAlpha = 1; }
   if (f.flash > 0 && f.flash%4 < 2){ c.globalAlpha = .6; RC(c,f.x-10,f.y-50,20,50,'#ffffff'); c.globalAlpha = 1; }
+}
+
+// Подробная голова: s — масштаб (1.15 в бою, ~3.5 в портретах)
+function drawHead(c,hx,hy,s,R,col,st){
+  const Q = (x,y,w,h,cl) => { const px = Math.round(hx + x*s), py = Math.round(hy + y*s); c.fillStyle = cl; c.fillRect(px, py, Math.max(1,Math.round(w*s)), Math.max(1,Math.round(h*s))); };
+  const sk = col.skin, shade = mix(sk,'#5a2a1a',.28), lite = mix(sk,'#ffffff',.25), hair = col.hair, dk = mix(hair,'#000000',.45), hl = mix(hair,'#ffffff',.25);
+  const pain = st === 'hit' || st === 'ko', shout = st === 'light' || st === 'heavy' || st === 'air' || st === 'sp1' || st === 'sp2', win = st === 'win';
+  const long = R.dress || R.id === 'olga';
+  // волосы сзади
+  if (!R.bald && R.hat !== 'helm' && R.hat !== 'shapka'){ Q(-7,-4.5,3.2,long ? 13 : 8,hair); Q(-7,-4.5,1,long ? 13 : 8,dk); }
+  if (R.bald){ Q(-7,-3.5,1.6,6,col.hair); Q(-6,-6.2,3,2,col.hair); }
+  DISC(c,Math.round(hx),Math.round(hy),Math.max(3,Math.round(5.6*s)),sk);
+  Q(-3.5,3.6,7.5,1.6,shade);                                 // тень под челюстью
+  Q(-5.4,-1,2,5,shade);                                      // затылочная тень
+  Q(-1,-4.6,4.5,1,lite); Q(3.6,.6,2,1.4,lite);              // блик на лбу и скуле
+  Q(-5.6,-.6,2.2,3.2,shade); Q(-5,-.1,1,1.6,mix(sk,'#b04a3a',.3)); // ухо
+  // волосы / причёска
+  if (!R.bald && R.hat !== 'helm' && R.hat !== 'shapka'){ Q(-6,-6.2,11.4,3.4,hair); Q(-6,-6.2,11.4,1,hl); Q(1,-3.4,5,1.5,hair); Q(-5.2,-3.4,2.2,4,hair); Q(-5.2,-3.4,.8,4,dk); if (long) Q(-6.2,-3,1.6,10,dk); }
+  // брови, глаз, нос, рот
+  const brow = R.bald ? mix(hair,'#000',.2) : dk;
+  Q(1,-2.9,4,1.2,brow); if (pain) Q(1,-2.2,3.4,.8,brow);
+  Q(1.4,-1.5,3,2,'#f4f0e8'); Q(1.4,-1.6,3,.6,shade);
+  if (st === 'ko'){ Q(1.6,-.8,2.6,.6,'#1a1010'); } else { Q(win ? 2.6 : 3,-1.2,1.5,1.6,'#2a4a8a'); Q(win ? 3 : 3.5,-1.1,.8,1.1,'#0a0a0a'); }
+  if (long) { Q(1.2,-1.9,3.2,.6,'#1a1010'); Q(4.3,-1.2,.7,.9,'#1a1010'); }
+  Q(5,.2,1.5,2.2,shade); Q(5.4,2,1.1,.8,mix(shade,'#000',.2)); Q(5.2,.2,.7,1.2,lite);
+  Q(-.5,.9,2,1.2,mix(sk,'#d86a5a',.25));                      // румянец
+  if (pain){ Q(2.4,3,3,1.8,'#4a1010'); Q(2.6,3,2.6,.7,'#f4f0e8'); }
+  else if (shout){ Q(2.4,2.8,3.2,2,'#5a1414'); Q(2.6,2.8,2.8,.8,'#f4f0e8'); Q(3,4,2,.7,'#c04a4a'); }
+  else if (win){ Q(2.2,3,3.4,1,'#7a2a2a'); Q(2,2.6,.8,.8,'#7a2a2a'); Q(5.2,2.6,.8,.8,'#7a2a2a'); }
+  else Q(2.6,3.2,2.8,.8,long ? '#c0405a' : '#8a3030');
+  // борода / усы
+  if (R.beard){ for (let i = 0; i < 7; i++) Q(-3.4+i*.35,2+i*.85,9.2-i*.9-(i>4?1:0),1.1,hair); Q(-3.4,2,1.2,4,dk); Q(0,3.5,1,3,hl); Q(2,2.2,4.4,1,hair); Q(2.6,3.1,2.4,.5,mix(hair,'#000',.2)); }
+  if (R.mustache){ Q(1.8,2,5.2,1.1,hair); Q(5.8,2.6,1.3,1.4,hair); Q(1.8,2,5.2,.4,hl); }
+  // головные уборы
+  const gold = '#e8c040', gd = '#a8841a', steel = '#aab2bd', sd = '#6e7580';
+  switch (R.hat){
+  case 'helm': Q(-6.2,-8,12.4,4.8,steel); Q(-6.2,-8,12.4,1.2,'#dfe6ee'); Q(-6.4,-3.8,12.8,1.4,sd); Q(4.4,-3.6,1.4,6,sd); Q(-.7,-11.2,1.4,3.4,steel); Q(-.7,-11.8,1.4,1,gold); Q(-4,-6.8,1.2,2.4,sd); Q(-3.8,-3.2,1.2,1.2,gold); Q(1,-3.2,1.2,1.2,gold); break;
+  case 'crown': Q(-5.4,-7.4,10.8,3.2,gold); Q(-5.4,-4.6,10.8,.8,gd); for (let i = 0; i < 4; i++) Q(-5.4+i*3.4,-10,2.2,2.8,gold); Q(-.9,-6.9,1.8,1.8,'#d6262c'); Q(-4.3,-6.7,1.2,1.2,'#2a7ad6'); Q(2.3,-6.7,1.2,1.2,'#2aa64a'); break;
+  case 'shapka': Q(-5.8,-9.5,11.6,5.4,'#8a1f2a'); Q(-6.2,-4.6,12.4,2.8,'#6a4a2a'); Q(-6.2,-4.6,12.4,.8,'#8a6a42'); Q(-6.2,-6.2,12.4,1,gold); Q(-.5,-12.6,1,3.2,gold); Q(-1.7,-11.4,3.4,1,gold); Q(-3,-8.4,1.2,1.2,gold); Q(2,-8.4,1.2,1.2,gold); break;
+  case 'kokoshnik': Q(-4.8,-9,10,4.8,col.c3); Q(-4.8,-9,10,1,mix(col.c3,'#fff',.4)); Q(-3.4,-11,2,2,col.c3); Q(1,-11,2,2,col.c3); Q(-1.2,-11.6,2,2.6,col.c3); for (let i = 0; i < 4; i++) Q(-4+i*2.5,-5.5,1.2,1.2,'#f4f0e8'); Q(-7.4,-5,3.2,12,mix(col.c3,'#000',.25)); break;
+  case 'tricorn': Q(-8.5,-6.8,17,3,'#1e1e1e'); Q(-5.2,-10,10.4,3.8,'#1e1e1e'); Q(-8.5,-6.8,17,.9,gold); Q(-8.5,-8.6,2.6,2,'#1e1e1e'); Q(5.8,-8.6,2.6,2,'#1e1e1e'); Q(1,-9.4,1.6,1.6,'#d6262c'); break;
+  }
+}
+// Портрет-бюст (лицо крупным планом)
+function bustCanvas(R,w,h){
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); const col = R.col;
+  for (let y = 0; y < h; y++) RC(c,0,y,w,1,mix('#3a2a3a','#8a5a3a',y/h));
+  const s = h*.052, hx = w*.48, hy = h*.47;
+  // плечи
+  RC(c,w*.08,h*.74,w*.84,h*.3,col.c1); RC(c,w*.08,h*.74,w*.84,Math.max(1,h*.04),col.c3); RC(c,w*.3,h*.72,w*.4,h*.08,mix(col.c1,'#000',.35));
+  for (let i = 0; i < 3; i++) RC(c,w*(.2+i*.28),h*.82,Math.max(1,w*.04),h*.18,mix(col.c1,'#fff',.15));
+  if (!R.dress) RC(c,w*.05,h*.74,w*.12,h*.3,mix(col.c3,'#000',.3));
+  RC(c,hx-s*2.2,hy+s*4.5,s*4.6,s*4,mix(col.skin,'#000',.2)); // шея
+  drawHead(c,hx,hy,s,R,col,'idle');
+  return cv;
 }
 function drawWeapon(c,x,y,a,type,col){
   const dx = Math.sin(a), dy = -Math.cos(a); const P = (l) => [x+dx*l, y+dy*l];
@@ -212,7 +257,7 @@ const portraitCache = {};
 function portrait(R,w,h,upper){
   const key = R.id + w + h + (upper?1:0); if (portraitCache[key]) return portraitCache[key];
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
-  const f = makeFighter(R,w/2,upper ? h+4 : h-2,1); f.st = 'idle'; drawFighter(c,f,0); portraitCache[key] = cv; return cv;
+  if (upper){ return portraitCache[key] = bustCanvas(R,w,h); } const f = makeFighter(R,w/2,h-2,1); f.st = 'idle'; drawFighter(c,f,0); portraitCache[key] = cv; return cv;
 }
 function makeFighter(R,x,y,dir,mods){
   const m = mods || {}; return { R, x, y, dir, vx:0, vy:0, hp:0, maxhp:0, st:'idle', t:0, wt:0, air:false, cd:[0,0], buff:0, shield:0, counter:0, flash:0, stun:0, combo:0, seed:Math.random()*10, tint:!!m.tint, buf:null, hitDone:false, spType:null, spDur:30 };
