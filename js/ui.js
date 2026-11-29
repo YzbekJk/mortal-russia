@@ -156,11 +156,11 @@ function updateHud(F){
 // ----- режимы -----
 function beginFight(opts){ Input.clear(); $('#ui').innerHTML = ''; const F = newFight(opts); App.F = F; App.view = 'fight'; if (F.net) netAttach(F); buildHud(F); showHud(true); updateHud(F); return F; }
 function startStory(i){ const boss = RULERS[i], me = RMAP[Save.d.chosen]; Snd.init(); App.story = { i };
-  startDialog([{ who:boss, text:boss.intro[0] }, { who:me, text:me.taunt }], boss.cent, me, boss, () => beginFight({ p:me, e:boss, cent:boss.cent, diff:Math.min(.95, .3 + i*.045), ePow:1 + i*.025, eHpMul:1 + i*.03, onEnd:storyEnd })); }
+  startDialog([{ who:boss, text:boss.intro[0] }, { who:me, text:me.taunt }], boss.cent, me, boss, () => beginFight({ p:me, e:boss, cent:boss.cent, diff:Math.min(.95, .3 + i*.012), ePow:1 + i*.008, eHpMul:1 + i*.01, onEnd:storyEnd })); }
 function endFightNow(){ const F = App.F; if (!F) return; F.over = true; if (F.net){ Net.send('leave',{}); onlineEnd({ won:false }, true); } else if (App.story) storyEnd({ won:false, quit:true }); else go('menu'); }
 function storyEnd(r){ const i = App.story.i, boss = RULERS[i], me = RMAP[Save.d.chosen], d = Save.d; let rew = 0, first = false, finale = false;
   App.F = null; showHud(false); App.view = 'menu';
-  if (r.won){ first = !d.cleared.includes(boss.id); rew = (first ? 60 + 15*i : 20) + (r.flawless ? 10 : 0);
+  if (r.won){ first = !d.cleared.includes(boss.id); rew = (first ? 60 + 6*i : 20) + (r.flawless ? 10 : 0);
     Save.set(d => { d.plums += rew; d.wins++; if (first){ d.cleared.push(boss.id); if (i === d.progress) d.progress = Math.min(RULERS.length, i + 1); } }); finale = first && d.cleared.length === RULERS.length; }
   else Save.set(d => d.losses++);
   const next = i + 1 < RULERS.length && Save.d.progress >= i + 1;
@@ -176,7 +176,7 @@ function onlineEnd(r, quit){ const won = r.won, rew = won ? 25 : 8; Net.cancel()
 
 // ----- главный цикл -----
 const cv = $('#cv'), ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; let last = performance.now(), acc = 0, tick = 0;
-const MENU_ROT = [9,14,11,15,10,16,12,18,13,17]; let menuIdx = 0, mfa, mfb, mfT = 0;
+const MENU_ROT = [9,14,11,19,15,10,20,16,12,18,13,17]; let menuIdx = 0, mfa, mfb, mfT = 0;
 function menuSetup(){ const a = RULERS[Math.floor(Math.random()*RULERS.length)], b = RULERS[Math.floor(Math.random()*RULERS.length)]; mfa = makeFighter(a,170,GY,1); mfb = makeFighter(b,310,GY,-1,{tint:a.id === b.id}); }
 menuSetup();
 function update(){ tick++; fit();

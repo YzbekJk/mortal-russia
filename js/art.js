@@ -86,6 +86,17 @@ function buildScene(cent){
     for (let k = 0; k < 2; k++){ const x = 90 + k*190; LN(c,x,GY-20,x+80,GY-20,3,'#6b4a2a'); for (let i = 0; i < 9; i++) LN(c,x+i*9,GY-20,x+i*9+3,GY-62+Math.abs(i-4)*3,2,'#7a5a38'); LN(c,x-6,GY-30,x+92,GY-30,2,'#7a5a38'); RC(c,x+30,GY-96,2,60,'#4a3322'); RC(c,x+10,GY-92,40,2,'#4a3322'); }
     wall(c,GY-12,24,'#5a3c22','palisade'); hut(c,12,GY-8,40,26,'#7a5a38','#3a2a18'); hut(c,430,GY-8,40,26,'#7a5a38','#3a2a18'); ground(c,'#6a6a38','#38381c',r);
     crowd(c,r,GY-3,24,'#1a1620',['#1a1620','#2a2a1a','#20283a']); torch(60); torch(410); break;
+  case 19: sky(c,'#3a3a66','#e6a070'); DISC(c,100,132,13,'#ffe6b8'); hills(c,'#4a4a6e',180,5,90,r);
+    RC(c,0,GY-74,W,60,'#4e8a6a'); RC(c,0,GY-78,W,5,'#f2ecd8'); RC(c,0,GY-16,W,3,'#f2ecd8'); for (let x = 3; x < W; x += 12){ RC(c,x,GY-72,3,56,'#f2ecd8'); RC(c,x+5,GY-62,4,10,'#2a3050'); RC(c,x+5,GY-44,4,10,'#2a3050'); RC(c,x+5,GY-30,4,8,'#2a3050'); }
+    RC(c,196,GY-92,88,18,'#f2ecd8'); for (let i = 0; i < 9; i++) RC(c,196+i*2,GY-92-i*.6,88-i*4,1,'#f2ecd8'); RC(c,236,GY-122,8,108,'#d9c9a0'); RC(c,233,GY-126,14,5,'#c9b98a'); RC(c,238,GY-134,4,8,'#e8c040'); RC(c,239,GY-142,2,8,'#e8c040'); RC(c,236,GY-18,8,4,'#b8a878');
+    ground(c,'#8a8474','#4a463c',r); for (let i = 0; i < 90; i++) RC(c,r()*W,GY+r()*(H-GY),5,2,'#6a665a'); crowd(c,r,GY-3,22,'#14121c',['#14121c','#2a1c22','#1c2230']); torch(100); torch(380); break;
+  case 20: sky(c,'#26203e','#c8584a'); A.snow = true; hills(c,'#3a2e4a',182,5,90,r); wall(c,GY-22,34,'#8a2e22','stone'); for (let x = 6; x < W; x += 18){ RC(c,x,GY-14,3,5,'#3a1a14'); }
+    const star = (x,y,rr) => { const gl = c.globalAlpha; c.globalAlpha = .25; DISC(c,x,y,rr+4,'#ff4a2a'); c.globalAlpha = gl; for (let i = 0; i < 5; i++){ const a = -Math.PI/2 + i*Math.PI*2/5; LN(c,x,y,x+Math.cos(a)*rr,y+Math.sin(a)*rr,2,'#e8241c'); } DISC(c,x,y,2,'#e8241c'); };
+    RC(c,205,GY-112,34,92,'#8a2e22'); for (let x = 205; x < 239; x += 6) RC(c,x,GY-116,4,4,'#8a2e22'); RC(c,214,GY-96,16,16,'#f2ecd8'); LN(c,222,GY-88,222,GY-94,1,'#222'); LN(c,222,GY-88,226,GY-88,1,'#222');
+    RC(c,211,GY-132,22,16,'#8a2e22'); for (let i = 0; i < 26; i++){ const ww = 22 - i*.85; if (ww > 1) RC(c,222-ww/2,GY-132-i,ww,1,'#2a6a4a'); } RC(c,221,GY-170,2,14,'#c8a24a'); star(222,GY-176,7);
+    tower(c,50,GY-22,20,56,'#8a2e22','#2a6a4a'); star(60,GY-92,4); tower(c,405,GY-22,20,56,'#8a2e22','#2a6a4a'); star(415,GY-92,4);
+    RC(c,330,GY-20,80,20,'#4a4a52'); RC(c,340,GY-30,60,10,'#5a5a64'); RC(c,350,GY-38,40,8,'#6a6a74'); RC(c,356,GY-16,28,16,'#1a1a1e');
+    ground(c,'#e8eef6','#aebbd0',r); snowGround(c,r); crowd(c,r,GY-3,24,'#14121c',['#14121c','#2a1c22','#3a1a1a']); torch(130); torch(300); break;
   case 18: sky(c,'#12163a','#7a5a7a'); A.stars = true; stars(c,r,70); DISC(c,380,70,11,'#f4f0d8'); hills(c,'#242a4a',178,5,90,r);
     water(c,160,GY-14,'#2a3a6a','#4a5a8a',r); RC(c,0,GY-60,W,46,'#e8dfa8'); for (let x = 6; x < W; x += 18){ RC(c,x,GY-52,8,14,'#2a2f4a'); RC(c,x+3,GY-52,2,14,'#e8c050'); } RC(c,0,GY-64,W,4,'#f2ecd0'); for (let x = 3; x < W; x += 18) RC(c,x,GY-26,3,12,'#f6f2e0');
     RC(c,230,GY-120,5,60,'#d6b24a'); for (let i = 0; i < 40; i++) RC(c,232.5-(40-i)*.05-(i<6?0:0),GY-160+i,1+(i/40)*3,1,'#e8c658'); RC(c,222,GY-100,22,40,'#e0d8b0'); RC(c,232,GY-168,1,10,'#e8c658');
@@ -196,10 +207,11 @@ function drawHead(c,hx,hy,s,R,col,st){
   const long = R.dress || R.id === 'olga';
   // волосы сзади
   if (!R.bald && R.hat !== 'helm' && R.hat !== 'shapka'){ Q(-7,-4.5,3.2,long ? 13 : 8,hair); Q(-7,-4.5,1,long ? 13 : 8,dk); }
-  if (R.bald){ Q(-7,-3.5,1.6,6,col.hair); Q(-6,-6.2,3,2,col.hair); }
+  if (R.lock){ Q(-7,-3.5,1.6,6,col.hair); Q(-6,-6.2,3,2,col.hair); }
   DISC(c,Math.round(hx),Math.round(hy),Math.max(3,Math.round(5.6*s)),sk);
   Q(-3.5,3.6,7.5,1.6,shade);                                 // тень под челюстью
   Q(-5.4,-1,2,5,shade);                                      // затылочная тень
+  if (R.bald && !R.lock){ Q(-5.6,-3,1.8,4.4,hair); }
   Q(-1,-4.6,4.5,1,lite); Q(3.6,.6,2,1.4,lite);              // блик на лбу и скуле
   Q(-5.6,-.6,2.2,3.2,shade); Q(-5,-.1,1,1.6,mix(sk,'#b04a3a',.3)); // ухо
   // волосы / причёска
@@ -210,6 +222,7 @@ function drawHead(c,hx,hy,s,R,col,st){
   Q(1.4,-1.5,3,2,'#f4f0e8'); Q(1.4,-1.6,3,.6,shade);
   if (st === 'ko'){ Q(1.6,-.8,2.6,.6,'#1a1010'); } else { Q(win ? 2.6 : 3,-1.2,1.5,1.6,'#2a4a8a'); Q(win ? 3 : 3.5,-1.1,.8,1.1,'#0a0a0a'); }
   if (long) { Q(1.2,-1.9,3.2,.6,'#1a1010'); Q(4.3,-1.2,.7,.9,'#1a1010'); }
+  if (R.glasses){ const g = '#1a1a1a'; Q(.5,-2.6,5,.6,g); Q(.5,.8,5,.6,g); Q(.5,-2.6,.6,3.8,g); Q(4.9,-2.6,.6,3.8,g); Q(-5,-2.5,5.6,.5,g); }
   Q(5,.2,1.5,2.2,shade); Q(5.4,2,1.1,.8,mix(shade,'#000',.2)); Q(5.2,.2,.7,1.2,lite);
   Q(-.5,.9,2,1.2,mix(sk,'#d86a5a',.25));                      // румянец
   if (pain){ Q(2.4,3,3,1.8,'#4a1010'); Q(2.6,3,2.6,.7,'#f4f0e8'); }
@@ -218,6 +231,8 @@ function drawHead(c,hx,hy,s,R,col,st){
   else Q(2.6,3.2,2.8,.8,long ? '#c0405a' : '#8a3030');
   // борода / усы
   if (R.beard){ for (let i = 0; i < 7; i++) Q(-3.4+i*.35,2+i*.85,9.2-i*.9-(i>4?1:0),1.1,hair); Q(-3.4,2,1.2,4,dk); Q(0,3.5,1,3,hl); Q(2,2.2,4.4,1,hair); Q(2.6,3.1,2.4,.5,mix(hair,'#000',.2)); }
+  if (R.goatee){ Q(2.4,4.2,2.8,2.4,hair); Q(3,6.4,1.6,1.4,hair); Q(2.2,2.2,4,.9,hair); }
+  if (R.id === 'gorbachev') Q(-1.5,-5.4,2.6,1.8,'#9a4a3a');
   if (R.mustache){ Q(1.8,2,5.2,1.1,hair); Q(5.8,2.6,1.3,1.4,hair); Q(1.8,2,5.2,.4,hl); }
   // головные уборы
   const gold = '#e8c040', gd = '#a8841a', steel = '#aab2bd', sd = '#6e7580';
@@ -226,6 +241,8 @@ function drawHead(c,hx,hy,s,R,col,st){
   case 'crown': Q(-5.4,-7.4,10.8,3.2,gold); Q(-5.4,-4.6,10.8,.8,gd); for (let i = 0; i < 4; i++) Q(-5.4+i*3.4,-10,2.2,2.8,gold); Q(-.9,-6.9,1.8,1.8,'#d6262c'); Q(-4.3,-6.7,1.2,1.2,'#2a7ad6'); Q(2.3,-6.7,1.2,1.2,'#2aa64a'); break;
   case 'shapka': Q(-5.8,-9.5,11.6,5.4,'#8a1f2a'); Q(-6.2,-4.6,12.4,2.8,'#6a4a2a'); Q(-6.2,-4.6,12.4,.8,'#8a6a42'); Q(-6.2,-6.2,12.4,1,gold); Q(-.5,-12.6,1,3.2,gold); Q(-1.7,-11.4,3.4,1,gold); Q(-3,-8.4,1.2,1.2,gold); Q(2,-8.4,1.2,1.2,gold); break;
   case 'kokoshnik': Q(-4.8,-9,10,4.8,col.c3); Q(-4.8,-9,10,1,mix(col.c3,'#fff',.4)); Q(-3.4,-11,2,2,col.c3); Q(1,-11,2,2,col.c3); Q(-1.2,-11.6,2,2.6,col.c3); for (let i = 0; i < 4; i++) Q(-4+i*2.5,-5.5,1.2,1.2,'#f4f0e8'); Q(-7.4,-5,3.2,12,mix(col.c3,'#000',.25)); break;
+  case 'cap': Q(-6.4,-8.8,12.8,4.6,mix(col.c1,'#000',.15)); Q(-6.6,-4.6,13.2,1.4,'#1a1a1a'); Q(3,-3.6,5.4,1.5,'#1a1a1a'); Q(-.8,-6.9,1.8,1.8,gold); Q(-6.4,-8.8,12.8,1,mix(col.c1,'#fff',.2)); break;
+  case 'flat': Q(-6.2,-7.8,12.4,3.6,col.c1); Q(-6.2,-7.8,12.4,.9,mix(col.c1,'#fff',.2)); Q(1.6,-4.6,6.6,1.3,mix(col.c1,'#000',.35)); Q(-.6,-8.6,1.4,.9,col.c1); break;
   case 'tricorn': Q(-8.5,-6.8,17,3,'#1e1e1e'); Q(-5.2,-10,10.4,3.8,'#1e1e1e'); Q(-8.5,-6.8,17,.9,gold); Q(-8.5,-8.6,2.6,2,'#1e1e1e'); Q(5.8,-8.6,2.6,2,'#1e1e1e'); Q(1,-9.4,1.6,1.6,'#d6262c'); break;
   }
 }

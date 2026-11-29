@@ -4,7 +4,7 @@ create table if not exists public.profiles (
   nick        text        not null default 'Воин' check (char_length(nick) between 1 and 16),
   plums       integer     not null default 150 check (plums >= 0),
   owned       text[]      not null default '{rurik}',
-  progress    integer     not null default 0 check (progress between 0 and 14),
+  progress    integer     not null default 0 check (progress between 0 and 200),
   cleared     text[]      not null default '{}',
   cos         jsonb       not null default '{"frames":["f0"],"banners":["b0"],"titles":["t0"]}',
   eq          jsonb       not null default '{"avatar":"rurik","frame":"f0","banner":"b0","title":"t0"}',

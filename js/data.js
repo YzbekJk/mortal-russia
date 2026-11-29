@@ -9,11 +9,13 @@ const CENTS = {
   15: { name: 'Белокаменный Кремль',    era: 'XV век' },
   16: { name: 'Москва, Покровский собор', era: 'XVI век' },
   17: { name: 'Воронежская верфь',      era: 'XVII век' },
-  18: { name: 'Петербург',              era: 'XVIII век' }
+  18: { name: 'Петербург',              era: 'XVIII век' },
+  19: { name: 'Петербург, Дворцовая площадь', era: 'XIX век' },
+  20: { name: 'Красная площадь', era: 'XX век' }
 };
 
 // type способности: proj, dash, heal, shield, slam, buff, counter
-const RULERS = [
+const RULERS_A = [
   { id:'rurik', name:'Рюрик', cent:9, years:'ок. 862–879', hp:1.0, spd:1.0, pow:1.0, weapon:'sword', hat:'helm', beard:true,
     col:{skin:'#e0b48c',hair:'#b5762f',c1:'#6a4a2a',c2:'#3b2a1c',c3:'#8a8f98'},
     sp:[{name:'Основание Новгорода',type:'slam',cd:300,dmg:16,rad:58,note:'Волна земли — бьёт всех рядом'},
@@ -32,7 +34,7 @@ const RULERS = [
         {name:'Мудрое правление',type:'heal',cd:720,amt:20,note:'Восстанавливает здоровье'}],
     intro:['Земля в порядке: уставы и погосты — моя работа. Теперь проверим тебя.'],
     taunt:'Мудрость сильнее грубой силы, воин.', win:'Порядок восстановлен.', lose:'Я ещё вернусь... с мудрым ответом.' },
-  { id:'svyat', name:'Святослав', cent:10, years:'945–972', hp:1.05, spd:1.2, pow:1.1, weapon:'sword', hat:'none', mustache:true, bald:true,
+  { id:'svyat', name:'Святослав', cent:10, years:'945–972', hp:1.05, spd:1.2, pow:1.1, weapon:'sword', hat:'none', mustache:true, bald:true, lock:true,
     col:{skin:'#dcae86',hair:'#2b2b2b',c1:'#d9d9d9',c2:'#3a4a60',c3:'#6e7580'},
     sp:[{name:'Разгром Хазарского каганата',type:'dash',cd:150,dmg:16,dur:24,note:'Молниеносный рывок'},
         {name:'Поход на Балканы',type:'slam',cd:300,dmg:17,rad:62,note:'Сокрушительный удар по земле'}],
@@ -99,9 +101,8 @@ const RULERS = [
     intro:['Просвещённая власть сильна. Покажи, чем славна твоя.'],
     taunt:'Век Екатерины — век золотой!', win:'Золотой век продолжается.', lose:'Империя переживёт и это.' }
 ];
-const RMAP = {}; RULERS.forEach(r => RMAP[r.id] = r);
 
-const RARITY = c => c <= 11 ? {n:'Обычный', w:1, c:'#b8b8b8'} : c <= 14 ? {n:'Редкий', w:.7, c:'#5aa8ff'} : c <= 16 ? {n:'Эпический', w:.45, c:'#c066ff'} : {n:'Легендарный', w:.3, c:'#ffb42e'};
+const RARITY = c => c <= 12 ? {n:'Обычный', w:1, c:'#b8b8b8'} : c <= 15 ? {n:'Редкий', w:.7, c:'#5aa8ff'} : c <= 17 ? {n:'Эпический', w:.45, c:'#c066ff'} : {n:'Легендарный', w:.3, c:'#ffb42e'};
 
 const COSMETICS = {
   frames: [

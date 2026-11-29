@@ -41,7 +41,7 @@ const Net = {
     onStatus('Соперник найден! Подключение…'); const ch = this.sb.channel('mr-room-' + room, { config:{ broadcast:{ self:false } } }); this.room = ch; let opp = null, started = false, hello = null;
     const sendHello = () => ch.send({ type:'broadcast', event:'hello', payload:{ nick:Save.d.nick, char } });
     ch.on('broadcast', { event:'*' }, ({ event, payload }) => { this.lastRx = Date.now();
-      if (event === 'hello'){ if (!opp){ opp = payload; } if (side === 'host' && !started){ started = true; const cent = 9 + Math.floor(Math.random()*10); ch.send({ type:'broadcast', event:'start', payload:{ cent } }); clearInterval(hello); onReady({ side, opp, cent }); } }
+      if (event === 'hello'){ if (!opp){ opp = payload; } if (side === 'host' && !started){ started = true; const cent = 9 + Math.floor(Math.random()*12); ch.send({ type:'broadcast', event:'start', payload:{ cent } }); clearInterval(hello); onReady({ side, opp, cent }); } }
       else if (event === 'start'){ if (!started){ started = true; clearInterval(hello); onReady({ side, opp, cent:payload.cent }); } }
       else if (this.onmsg) this.onmsg(event, payload); })
       .subscribe(s => { if (s === 'SUBSCRIBED'){ sendHello(); hello = setInterval(() => { if (started){ clearInterval(hello); return; } sendHello(); }, 500); } });
