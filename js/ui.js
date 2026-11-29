@@ -122,7 +122,7 @@ function startDialog(lines, cent, left, right, done){
   $('#dlg').classList.add('on'); dlgShow();
 }
 function dlgShow(){ const D = App.D, L = D.lines[D.i]; D.typed = 0; D.full = L.text; $('#dlg').innerHTML = '<img class="dp pimg" src="' + pimg(L.who, 64, 64, true) + '"><div class="box"><div class="who">' + esc(L.who.name) + '</div><div class="tx"></div><div class="hint">нажми, чтобы продолжить</div></div>'; D.speaker = L.who; }
-function dlgNext(){ const D = App.D; if (!D) return; if (D.typed < D.full.length){ D.typed = D.full.length; return; } D.i++; if (D.i >= D.lines.length){ $('#dlg').classList.remove('on'); $('#dlg').innerHTML = ''; const f = D.done; App.D = null; f(); } else dlgShow(); }
+function dlgNext(){ const D = App.D; if (!D) return; if (D.typed < D.full.length){ D.typed = D.full.length; const t = $('#dlg .tx'); if (t) t.textContent = D.full; return; } D.i++; if (D.i >= D.lines.length){ $('#dlg').classList.remove('on'); $('#dlg').innerHTML = ''; const f = D.done; App.D = null; f(); } else dlgShow(); }
 $('#dlg').addEventListener('pointerdown', () => { Snd.init(); dlgNext(); });
 addEventListener('keydown', e => { if (App.view === 'dialog' && (e.code === 'Space' || e.code === 'Enter')){ e.preventDefault(); dlgNext(); } });
 
@@ -182,7 +182,7 @@ menuSetup();
 function update(){ tick++; fit();
   if (App.view === 'fight' && App.F){ fightStep(App.F); updateHud(App.F);
     if (App.F.net && App.F.phase === 'fight' && Net.lastRx && Date.now() - Net.lastRx > 8000 && !App.F.over){ App.F.over = true; App.toast('Соперник отключился'); onlineEnd({ won:true }); } }
-  else if (App.view === 'dialog' && App.D){ const D = App.D; if (D.typed < D.full.length && tick % 2 === 0){ D.typed++; const t = $('#dlg .tx'); if (t) t.textContent = D.full.slice(0, D.typed); } }
+  else if (App.view === 'dialog' && App.D){ const D = App.D; if (D.typed < D.full.length && tick % 2 === 0){ D.typed = Math.min(D.full.length, D.typed + 1); const t = $('#dlg .tx'); if (t) t.textContent = D.full.slice(0, D.typed); } }
   else { mfT++; if (mfT % 300 === 0){ menuIdx = (menuIdx+1) % MENU_ROT.length; if (mfT % 900 === 0) menuSetup(); }
     for (const f of [mfa, mfb]){ f.wt++; if (f.st !== 'idle'){ f.t++; if (f.t >= ATKDUR[f.st]){ f.st = 'idle'; f.t = 0; } } else if (Math.random() < .012){ f.st = Math.random() < .6 ? 'light' : 'heavy'; f.t = 0; } } }
 }
