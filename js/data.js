@@ -16,10 +16,10 @@ const CENTS = {
 
 // type способности: proj, dash, heal, shield, slam, buff, counter
 const RULERS_A = [
-  { id:'rurik', name:'Рюрик', cent:9, years:'ок. 862–879', hp:1.0, spd:1.0, pow:1.0, weapon:'sword', hat:'helm', beard:true,
+  { id:'rurik', name:'Рюрик', cent:9, years:'ок. 862–879', hp:0.95, spd:0.97, pow:0.88, weapon:'sword', hat:'helm', beard:true,
     col:{skin:'#e0b48c',hair:'#b5762f',c1:'#6a4a2a',c2:'#3b2a1c',c3:'#8a8f98'},
-    sp:[{name:'Основание Новгорода',type:'slam',cd:300,dmg:16,rad:58,note:'Волна земли — бьёт всех рядом'},
-        {name:'Единая дружина',type:'buff',cd:720,dur:360,note:'+25% к силе и скорости'}],
+    sp:[{name:'Основание Новгорода',type:'slam',cd:380,dmg:14,rad:54,note:'Волна земли — бьёт всех рядом'},
+        {name:'Единая дружина',type:'buff',cd:900,dur:300,note:'+25% к силе и скорости'}],
     intro:['Я пришёл княжить на этой земле. Докажи, что достоин её защищать!'],
     taunt:'Земля велика и обильна — но порядка в ней нет. Начнём с тебя!', win:'Так закладывается государство.', lose:'Дружина... отступает.' },
   { id:'oleg', name:'Олег Вещий', cent:9, years:'ок. 879–912', hp:1.0, spd:1.05, pow:1.0, weapon:'sword', hat:'helm', beard:true,

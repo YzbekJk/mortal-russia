@@ -277,5 +277,5 @@ function portrait(R,w,h,upper){
   if (upper){ return portraitCache[key] = bustCanvas(R,w,h); } const f = makeFighter(R,w/2,h-2,1); f.st = 'idle'; drawFighter(c,f,0); portraitCache[key] = cv; return cv;
 }
 function makeFighter(R,x,y,dir,mods){
-  const m = mods || {}; return { R, x, y, dir, vx:0, vy:0, hp:0, maxhp:0, st:'idle', t:0, wt:0, air:false, cd:[0,0], buff:0, shield:0, counter:0, flash:0, stun:0, combo:0, seed:Math.random()*10, tint:!!m.tint, buf:null, hitDone:false, spType:null, spDur:30 };
+  const m = mods || {}; return { R, x, y, dir, vx:0, vy:0, hp:0, maxhp:0, st:'idle', t:0, wt:0, air:false, cd:[0,0], lcd:0, hcd:0, buff:0, shield:0, counter:0, flash:0, stun:0, combo:0, seed:Math.random()*10, tint:!!m.tint, buf:null, hitDone:false, spType:null, spDur:30 };
 }

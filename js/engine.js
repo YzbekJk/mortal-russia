@@ -47,7 +47,7 @@ function newFight(opts){ // {p:Ruler, e:Ruler, cent, diff, onEnd, net, side, pHp
   F.e.remote = !!F.net; F.p.local = true;
   return F;
 }
-function resetRound(F){ for (const f of [F.p,F.e]){ f.hp = f.maxhp; f.st = 'idle'; f.t = 0; f.vx = f.vy = 0; f.y = GY; f.air = false; f.cd = [0,0]; f.buff = f.shield = f.counter = f.flash = 0; f.buf = null; f.combo = 0; }
+function resetRound(F){ for (const f of [F.p,F.e]){ f.hp = f.maxhp; f.st = 'idle'; f.t = 0; f.vx = f.vy = 0; f.y = GY; f.air = false; f.cd = [0,0]; f.lcd = f.hcd = 0; f.buff = f.shield = f.counter = f.flash = 0; f.buf = null; f.combo = 0; }
   const a = F.net && F.net.side === 'guest' ? [330,150] : [150,330]; F.p.x = a[0]; F.e.x = a[1]; F.p.dir = a[0] < a[1] ? 1 : -1; F.e.dir = -F.p.dir; F.projs = []; F.timer = 3600; F.winnerText = ''; F.phase = 'intro'; F.phaseT = 0; F.slow = 0; if (F.e.ai){ F.e.ai.think = 30; F.e.ai.mode = 'idle'; } }
 
 function addParts(F,x,y,n,col,spd){ for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, s = (.5+Math.random())*(spd||2); F.parts.push({ x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s-1, life:16+Math.random()*14, col }); } }
@@ -96,7 +96,7 @@ function spawnProj(F,f,local){ const sp = f.R.sp[f.spIdx]; const pm = f.R.pow*(f
   F.projs.push({ x:f.x+f.dir*20, y:f.y-30, vx:f.dir*sp.spd, dmg:sp.dmg*pm, own:f, col:sp.col || '#fff', life:220, local:local !== false, big:sp.dmg > 13, ice:/Ледов/.test(sp.name) }); }
 
 function fstep(F,f,I,o){
-  f.wt++; if (f.cd[0] > 0) f.cd[0]--; if (f.cd[1] > 0) f.cd[1]--; if (f.buff > 0) f.buff--; if (f.shield > 0) f.shield--; if (f.counter > 0) f.counter--; if (f.flash > 0) f.flash--;
+  f.wt++; if (f.lcd > 0) f.lcd--; if (f.hcd > 0) f.hcd--; if (f.cd[0] > 0) f.cd[0]--; if (f.cd[1] > 0) f.cd[1]--; if (f.buff > 0) f.buff--; if (f.shield > 0) f.shield--; if (f.counter > 0) f.counter--; if (f.flash > 0) f.flash--;
   const act = F.phase === 'fight'; const sp = 1.5*f.R.spd*(f.buff > 0 ? 1.25 : 1);
   if (f.st === 'ko'){ f.t++; f.vx *= f.air ? .99 : .85; }
   else if (f.st === 'hit'){ f.t++; f.vx *= .88; if (f.t >= f.stun){ f.st = 'idle'; f.t = 0; } }
@@ -109,8 +109,8 @@ function fstep(F,f,I,o){
       else { f.st = 'idle'; if (I.l) f.vx = -sp; else if (I.r) f.vx = sp; else if (!f.air) f.vx *= .6; }
       if (f.buf && act){ const k = f.buf.k, tryS = i => { const s = f.R.sp[i]; if (f.cd[i] <= 0 && !f.air){ startAtk(F,f,i ? 'sp2' : 'sp1'); f.buf = null; return true; } return false; };
         if (k === 'u' && !f.air){ f.vy = JUMPV; f.air = true; f.buf = null; }
-        else if (k === 'a1'){ f.combo = 0; startAtk(F,f,f.air ? 'air' : 'light'); f.buf = null; }
-        else if (k === 'a2' && !f.air){ f.combo = 0; startAtk(F,f,'heavy'); f.buf = null; }
+        else if (k === 'a1'){ if (!(f.lcd > 0)){ f.combo = 0; startAtk(F,f,f.air ? 'air' : 'light'); f.buf = null; } }
+        else if (k === 'a2' && !f.air){ if (!(f.hcd > 0)){ f.combo = 0; startAtk(F,f,'heavy'); f.buf = null; } }
         else if (k === 's1') tryS(0); else if (k === 's2') tryS(1); }
     } else {
       f.t++; const dur = atkDur(f), R = f.R;
@@ -128,7 +128,7 @@ function fstep(F,f,I,o){
         if (f.spType === 'slam' && f.t === 14){ F.shake = 7; addParts(F,f.x-20,f.y-2,10,'#b89a6a',2.5); addParts(F,f.x+20,f.y-2,10,'#b89a6a',2.5); Snd.play('heavy'); } }
       const cmb = f.st === 'light' && f.combo < 2 && f.hitDone && f.t >= ATK.light.a1 && f.buf && f.buf.k === 'a1';
       if (cmb){ f.combo++; f.buf = null; startAtk(F,f,'light'); }
-      else if (f.t >= dur){ f.st = 'idle'; f.t = 0; f.combo = 0; }
+      else if (f.t >= dur){ if (f.st === 'light') f.lcd = f.combo >= 2 ? 50 : 26; else if (f.st === 'air') f.lcd = 26; else if (f.st === 'heavy'){ f.hcd = 55; f.lcd = Math.max(f.lcd || 0, 14); } f.st = 'idle'; f.t = 0; f.combo = 0; }
     }
   }
   // физика
